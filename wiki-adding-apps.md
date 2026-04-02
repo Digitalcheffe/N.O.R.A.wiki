@@ -6,7 +6,7 @@ Apps are the core of NORA. Each app can receive webhook events, be actively moni
 
 ## From the App Library
 
-NORA ships with pre-built profiles for common homelab apps. The profile handles everything: webhook field extraction, display formatting, monitoring config, and digest categories.
+NORA ships with 29 pre-built profiles for common homelab apps. The profile handles everything: webhook field extraction, display formatting, monitoring config, and digest categories.
 
 **To add an app from the library:**
 
@@ -16,14 +16,17 @@ NORA ships with pre-built profiles for common homelab apps. The profile handles 
 4. Follow the webhook setup instructions shown on screen (these are profile-specific)
 5. Save — the app appears on the dashboard immediately
 
-**Library apps at v1 launch:**
+**App library:**
 
 | Category | Apps |
 |---|---|
-| Media | Sonarr · Radarr · Lidarr · Prowlarr · Tautulli · Overseerr |
-| Automation | n8n · Home Assistant |
-| Infrastructure | Proxmox · OPNsense · Traefik · Matrix |
-| Backup & Updates | Duplicati · Watchtower · DIUN · Uptime Kuma |
+| Media | Sonarr · Radarr · Lidarr · Prowlarr · Tautulli · Overseerr · Tubesync · NZBGet · Plex |
+| Automation | n8n · Home Assistant · Mealie |
+| Infrastructure | Traefik · Unifi · WG-Easy |
+| Security & DNS | AdGuard Home · Cloudflare DDNS · Vaultwarden |
+| Backup & Updates | Duplicati · Watchtower · DIUN |
+| Notifications & Comms | Gotify · Ghost · Matrix · Maubot |
+| Other | Uptime Kuma · Homepage · Zwavejs2mqtt |
 
 ---
 
@@ -67,10 +70,12 @@ You can add topology later from the app's detail page.
 
 ## Webhook Endpoint
 
-Every app gets its own ingest URL:
+Every app gets a unique token-authenticated ingest URL:
 
 ```
-POST http://your-nora-host:8080/api/v1/ingest/{app-id}
+POST http://your-nora-host:8081/api/v1/ingest/{token}
 ```
 
-The app ID is shown on the app's detail page and in the webhook setup instructions. No authentication is required for the ingest endpoint — use network-level controls (firewall, internal network) to restrict access if needed.
+The token is shown on the app's detail page. If a token is compromised, regenerate it from **Apps → [App Name] → Regenerate Token** — the old token is immediately invalidated.
+
+**No additional authentication is required** on the ingest endpoint. Use network-level controls (firewall, internal network) to restrict access if needed.

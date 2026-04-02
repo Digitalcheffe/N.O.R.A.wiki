@@ -4,24 +4,29 @@ SSL certificate expiry is a silent killer in a homelab. Everything is fine until
 
 ---
 
-## How SSL Checks Work
+## How SSL Monitoring Works
 
-NORA has two SSL check modes. Which one to use depends on **where NORA is running relative to the service being checked.**
+NORA has two SSL check sources. Which one to use depends on **where NORA is running relative to the service being checked.**
 
 ---
 
-### Mode 1: Traefik-Sourced (Recommended for Same-Host Services)
+### Source 1: Traefik-Sourced (Recommended for Same-Host Services)
 
 If you're running Traefik as your reverse proxy, NORA can read certificate expiry directly from the Traefik API — **without making any outbound TLS connection to the service.**
 
 This is the right approach for services proxied by Traefik when NORA runs on the same Docker host or network.
 
-**How to enable:**
-1. Go to **Settings → Infrastructure → Traefik Integration**
-2. Enter your Traefik API URL (e.g., `http://traefik:8080`)
-3. Save
+There are two ways to connect NORA to Traefik:
 
-Once connected, NORA discovers all domains from Traefik's router list and reads their Let's Encrypt certificate expiry dates. These populate the **SSL Certificates panel** on the dashboard automatically.
+**Option A — Infrastructure Component (recommended)**
+
+Add Traefik as an infrastructure component under **Infrastructure → + Add Component → Traefik**. This polls routes, service health, and TLS certificates all in one connection.
+
+**Option B — Traefik Integration**
+
+Go to **Settings → Infrastructure → Traefik Integration** and enter your Traefik API URL. This is a lighter connection focused primarily on certificate discovery.
+
+Once connected via either method, NORA discovers all domains from Traefik's router list and reads their Let's Encrypt certificate expiry dates. These populate the **SSL Certificates panel** on the dashboard automatically.
 
 **What you get:**
 - All Traefik-managed domains, auto-discovered — no manual entry
@@ -31,7 +36,7 @@ Once connected, NORA discovers all domains from Traefik's router list and reads 
 
 ---
 
-### Mode 2: Standalone SSL Check
+### Source 2: Standalone SSL Check
 
 For services **not** behind Traefik, or for externally-facing domains you want to verify independently, use a standalone SSL check. NORA makes a direct TLS handshake to the target and reads the certificate from the connection.
 
@@ -52,7 +57,7 @@ For services **not** behind Traefik, or for externally-facing domains you want t
 
 | Status | Meaning |
 |---|---|
-| `UP` (green) | Certificate valid, more than 30 days remaining |
+| `UP` (green) | Certificate valid, more than warn-threshold days remaining |
 | `WARN` (yellow) | Certificate valid, within warn threshold |
 | `DOWN` (red) | Certificate expired, invalid, or unreachable |
 
@@ -74,26 +79,22 @@ The result: the SSL check appears to work, but it may be checking against Docker
 - The target domain resolves to the same host's public or LAN IP
 - The service is accessed through a reverse proxy (Traefik, Nginx Proxy Manager, etc.)
 
-**NORA will warn you** when it detects you're adding a standalone SSL check for a domain that appears to be same-host. The warning looks like:
-
-> ⚠️ **Same-host target detected**  
-> This domain appears to resolve to the same host NORA is running on. Standalone SSL checks may be unreliable in this configuration due to Docker networking constraints. Consider using **Traefik-sourced SSL monitoring** instead if this service is behind Traefik.
+**NORA will warn you** when it detects you're adding a standalone SSL check for a domain that appears to be same-host.
 
 **The fix:**
 
-Use Traefik-sourced SSL monitoring (Mode 1 above). It bypasses the network entirely and reads cert data directly from Traefik's API.
+Use Traefik-sourced SSL monitoring (Source 1 above). It bypasses the network entirely and reads cert data directly from Traefik's API.
 
 **Exceptions:**
 
 - If NORA is running on a different host than the service, standalone SSL checks work fine
 - If you're checking an external domain (not hosted by you), standalone checks are exactly right
-- If your Docker setup handles hairpin NAT correctly (some router firmware and host configurations do), standalone checks may work — but the Traefik-sourced approach is always more reliable
 
 ---
 
 ## SSL Panel on the Dashboard
 
-The SSL Certificates panel on the right column of the dashboard shows all monitored domains sorted by days remaining:
+The SSL Certificates panel shows all monitored domains sorted by days remaining:
 
 ```
 SSL Certificates
@@ -104,7 +105,7 @@ SSL Certificates
 ```
 
 - **Red** — fewer than 10 days remaining
-- **Yellow** — 10–30 days remaining  
+- **Yellow** — 10–30 days remaining
 - **Green** — more than 30 days remaining
 
 Certs are populated from both Traefik-sourced discovery and standalone SSL checks.

@@ -14,6 +14,7 @@ NORA's dashboard is data-driven. It only renders what you've configured — no e
 | Infrastructure section | At least one infrastructure component is configured |
 | Monitor Checks panel | At least one check is configured |
 | SSL Certificates panel | At least one SSL check exists or Traefik integration is active |
+| Image Updates panel | At least one container image update has been detected |
 | Recent Events feed | At least one event has been received |
 | Bookmarks | At least one bookmark is configured |
 
@@ -54,7 +55,7 @@ Clicking a widget navigates to the app's detail page.
 
 ## Infrastructure Widgets
 
-Infrastructure components appear as resource bar widgets showing CPU, memory, and disk utilization. Resource data comes from the configured collection method (Proxmox API, Synology DSM API, or SNMP).
+Infrastructure components appear as resource bar widgets showing CPU, memory, and disk utilization. Resource data comes from the configured collection method (Proxmox API, Synology DSM API, SNMP, OPNsense API, etc.).
 
 If no resource data is available for a component (e.g., collection isn't configured yet), the bars render at 0% with muted coloring.
 
@@ -79,6 +80,26 @@ This only appears when topology is defined. Apps with no topology chain show as 
 
 ---
 
+## Topology View
+
+The Topology page (sidebar → **Topology**) renders a visual network map of your infrastructure. Nodes represent Docker engines, containers, apps, and Traefik routes. Edges show parent/child and routing relationships.
+
+Click any node to drill into its detail page. The topology is automatically populated from Docker socket discovery, Traefik route discovery, and infrastructure component relationships — no manual drawing required.
+
+---
+
+## Image Updates Panel
+
+When Docker image scanning is enabled, the dashboard shows a panel listing containers where a newer image version is available. This is populated by the nightly registry scan (runs at 02:00 UTC by default).
+
+Each entry shows:
+- Container name
+- Current image tag
+- Available update
+- Which Docker engine or Portainer instance owns it
+
+---
+
 ## Event Feed
 
 The Recent Events feed shows the last N events across all apps, most recent first. Click any event row to expand inline and view the raw JSON payload. No navigation required — events expand in place.
@@ -87,6 +108,7 @@ Events are color-coded by severity:
 
 | Severity | Color |
 |---|---|
+| debug | Grey dot |
 | info | Blue dot |
 | warn | Yellow dot |
 | error | Red dot |

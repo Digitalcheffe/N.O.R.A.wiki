@@ -14,7 +14,7 @@ If your app isn't in the NORA library, the custom profile editor lets you map an
 
 ## Creating a Custom Profile
 
-Go to **Apps → Add App → Custom Profile**.
+Go to **Settings → Profile Editor → New Profile**.
 
 ### Step 1: Basic Info
 
@@ -93,7 +93,7 @@ Optionally configure an active health check to run alongside webhook event colle
 
 | Field | Description |
 |---|---|
-| Check Type | URL · Ping · SSL |
+| Check Type | URL · Ping · SSL · DNS |
 | Target | URL or IP |
 | Healthy Status | Expected HTTP status (URL checks) |
 | Interval | 1m / 5m / 15m / 1h |
@@ -118,9 +118,17 @@ The labels you define here become columns in the monthly digest email and summar
 
 ---
 
-## Profile YAML (Advanced)
+## Custom Profile Storage and Hot-Reload
 
-Custom profiles are stored internally as YAML. If you want to contribute a profile to the NORA library, here's the schema:
+Custom profiles are saved to `/data/templates/custom/` inside the container. NORA hot-reloads this directory — add or edit a YAML file there and it becomes available immediately without restarting NORA.
+
+Built-in profiles are written to `/data/templates/` on startup and are overwritten each time NORA starts. Do not edit these files directly — they will be overwritten. Put customizations in `/data/templates/custom/` instead.
+
+---
+
+## Profile YAML Schema
+
+Custom profiles are stored as YAML. You can write them directly if you prefer, or export them from the profile editor.
 
 ```yaml
 meta:
@@ -136,11 +144,15 @@ webhook:
   field_mappings:
     tag_name: "$.json.path"
   display_template: string  # "{field_name} — {other_field}"
+  event_type_rules:
+    - match_field: string
+      match_value: string
+      event_type: string
   severity_mapping:
     event_value: debug | info | warn | error | critical
 
 monitor:
-  check_type: url | ping | ssl
+  check_type: url | ping | ssl | dns
   check_url: string         # supports {base_url} variable
   auth_header: string       # supports {api_key} variable
   healthy_status: int       # default 200
@@ -154,4 +166,4 @@ digest:
       match_severity: string
 ```
 
-To contribute a profile, open a GitHub issue with the YAML and we'll review and merge it into the library.
+To contribute a profile to the library, open a GitHub issue with the YAML and we'll review and merge it.

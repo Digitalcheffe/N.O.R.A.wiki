@@ -6,21 +6,23 @@ Webhooks are how apps push events to NORA in real time. When something happens i
 
 ## Ingest Endpoint
 
-Each app gets a unique ingest URL:
+Each app gets a unique token-authenticated ingest URL:
 
 ```
-POST http://your-nora-host:8080/api/v1/ingest/{app-id}
+POST http://your-nora-host:8081/api/v1/ingest/{token}
 ```
 
-The app ID is shown on the app's detail page. You'll copy this URL into your app's webhook configuration.
+The token is shown on the app's detail page. Copy this URL into your app's webhook configuration.
 
-**No authentication is required** on the ingest endpoint. Secure it at the network level — run NORA on your internal network and don't expose the ingest endpoint to the internet.
+**No additional authentication is required** on the ingest endpoint. Secure it at the network level — run NORA on your internal network and don't expose the ingest endpoint to the internet.
+
+If a token is ever compromised, regenerate it from **Apps → [App Name] → Regenerate Token**. The old token is immediately invalidated.
 
 ---
 
 ## Setting Up Webhooks by App
 
-Profile-based apps show step-by-step setup instructions inside NORA after you add the app. The instructions are specific to each app's webhook configuration UI. Here's the general pattern for common apps:
+Profile-based apps show step-by-step setup instructions inside NORA after you add the app. Here's the general pattern for common apps:
 
 ### Sonarr / Radarr / Lidarr
 
@@ -31,14 +33,14 @@ Profile-based apps show step-by-step setup instructions inside NORA after you ad
 5. Method: `POST`
 6. Save and test
 
-**Recommended events:** Download, Upgrade, Health Issue  
+**Recommended events:** Download, Upgrade, Health Issue
 **Skip:** Rename (noisy, low signal)
 
 ---
 
 ### n8n
 
-1. In n8n, add a **HTTP Request** node at the end of any workflow you want to track
+1. In n8n, add an **HTTP Request** node at the end of any workflow you want to track
 2. Method: `POST`
 3. URL: your NORA ingest URL
 4. Body: JSON with fields you want to capture — e.g., `{"workflow": "{{$workflow.name}}", "status": "success"}`
@@ -71,7 +73,7 @@ Add the `rest_command` to your `configuration.yaml`:
 ```yaml
 rest_command:
   nora_ingest:
-    url: "http://your-nora-host:8080/api/v1/ingest/{app-id}"
+    url: "http://your-nora-host:8081/api/v1/ingest/{token}"
     method: POST
     content_type: "application/json"
     payload: "{{ payload | to_json }}"
@@ -86,7 +88,7 @@ Add these environment variables to your Watchtower container:
 ```yaml
 environment:
   - WATCHTOWER_NOTIFICATIONS=http
-  - WATCHTOWER_NOTIFICATION_URL=http://your-nora-host:8080/api/v1/ingest/{app-id}
+  - WATCHTOWER_NOTIFICATION_URL=http://your-nora-host:8081/api/v1/ingest/{token}
 ```
 
 Watchtower will POST a notification every time it updates a container image.
@@ -100,7 +102,7 @@ In your DIUN config (`diun.yml`):
 ```yaml
 notif:
   webhook:
-    endpoint: "http://your-nora-host:8080/api/v1/ingest/{app-id}"
+    endpoint: "http://your-nora-host:8081/api/v1/ingest/{token}"
     method: POST
     headers:
       Content-Type: "application/json"
@@ -160,9 +162,9 @@ Use the **Test** button on the app's detail page to send a test event and verify
 You can also use curl:
 
 ```bash
-curl -X POST http://your-nora-host:8080/api/v1/ingest/{app-id} \
+curl -X POST http://your-nora-host:8081/api/v1/ingest/{token} \
   -H "Content-Type: application/json" \
   -d '{"event": "test", "message": "hello from curl"}'
 ```
 
-A `200 OK` response means NORA received and stored the event.
+A `202 Accepted` response means NORA received and queued the event for processing.
