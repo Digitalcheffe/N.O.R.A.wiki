@@ -8,25 +8,29 @@
 ## Contents
 
 **Getting started**
-- [Adding Your First App](wiki-adding-apps)
-- [Custom App Profiles](wiki-custom-profiles)
-- [Dashboard Behavior](wiki-dashboard)
+- [Adding Your First App](adding-apps)
+- [Custom App Profiles](custom-profiles)
+- [App Examples](app-examples)
+- [Dashboard](dashboard)
 
 **Monitoring**
-- [Monitor Checks](wiki-monitor-checks)
-- [SSL Certificate Monitoring](wiki-ssl-checks)
-- [Webhooks](wiki-webhooks)
+- [Monitor Checks](monitor-checks)
+- [SSL Certificate Monitoring](ssl-checks)
+- [Webhooks](webhooks)
+- [Events](events)
 
 **Infrastructure**
-- [Infrastructure Components](wiki-infrastructure)
+- [Infrastructure Components](infrastructure)
+- [Relationships](relationships)
 
 **Notifications & Alerts**
-- [Alert Rules](wiki-alert-rules)
-- [Notifications](wiki-notifications)
+- [Alert Rules](alert-rules)
+- [Notifications](notifications)
 
 **Administration**
-- [User Management](wiki-user-management)
-- [Jobs](wiki-jobs)
+- [User Management](user-management)
+- [CLI Admin Tools](cli-admin)
+- [Jobs](jobs)
 
 ---
 
