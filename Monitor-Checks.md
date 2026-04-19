@@ -58,12 +58,12 @@ To remove a Traefik-managed check, remove the underlying service in Traefik (or 
 
 ## Events from checks
 
-When a check transitions status (UP → DOWN, DOWN → UP, etc.), NORA emits an event. It shows up in the Events feed and counts toward dashboard tiles. Use [Alert Rules](alert-rules) to fire a notification when a transition happens.
+When a check transitions status (UP → DOWN, DOWN → UP, etc.), NORA emits an event. It shows up in the Events feed and counts toward dashboard tiles. Use [Alert Rules](Alert-Rules) to fire a notification when a transition happens.
 
 ---
 
 ## See also
 
-- [SSL Certificate Monitoring](ssl-checks) — dedicated SSL guidance (including Traefik-sourced vs. standalone)
-- [Infrastructure Components](infrastructure) — Traefik setup for auto-created checks
-- [Alert Rules](alert-rules) — notify on status transitions
+- [SSL Certificate Monitoring](SSL-Checks) — dedicated SSL guidance (including Traefik-sourced vs. standalone)
+- [Infrastructure Components](Infrastructure) — Traefik setup for auto-created checks
+- [Alert Rules](Alert-Rules) — notify on status transitions

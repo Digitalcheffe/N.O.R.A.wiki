@@ -27,7 +27,7 @@ Above the tabs, a **stats strip** shows overall counts — online / degraded / o
 | **Portainer** | Multi-endpoint Docker fleet via the Portainer API. |
 | **Traefik** | Reverse proxy with service discovery — auto-creates URL + SSL checks for every discovered route. |
 
-Each type has its own credential form (API token, username + password, or none). The edit modal also takes an optional **parent** field — the node/VM/host this component lives on. Parent relationships are enforced by the topology rules documented on the [Relationships](relationships) page.
+Each type has its own credential form (API token, username + password, or none). The edit modal also takes an optional **parent** field — the node/VM/host this component lives on. Parent relationships are enforced by the topology rules documented on the [Relationships](Relationships) page.
 
 ---
 
@@ -78,7 +78,7 @@ Opened from a row on the Containers tab.
 
 ## Topology / Relationships
 
-The [Relationships](relationships) page is where you link apps to containers, Traefik routes, and infrastructure parents. Valid parent/child combinations are enforced (e.g., VMs belong under Proxmox nodes; Docker engines belong under a host). See that page for the full topology matrix.
+The [Relationships](Relationships) page is where you link apps to containers, Traefik routes, and infrastructure parents. Valid parent/child combinations are enforced (e.g., VMs belong under Proxmox nodes; Docker engines belong under a host). See that page for the full topology matrix.
 
 App Detail pages render an **infrastructure chain** (right column on desktop) when relationships exist — a vertical visualization of the components an app runs on.
 
@@ -86,6 +86,6 @@ App Detail pages render an **infrastructure chain** (right column on desktop) wh
 
 ## See also
 
-- [Relationships](relationships) — linking apps, containers, checks, and parents
-- [Monitor Checks](monitor-checks) — Traefik-managed auto-created checks
-- [Jobs](jobs) — infrastructure polling cadence and manual re-runs
+- [Relationships](Relationships) — linking apps, containers, checks, and parents
+- [Monitor Checks](Monitor-Checks) — Traefik-managed auto-created checks
+- [Jobs](Jobs) — infrastructure polling cadence and manual re-runs

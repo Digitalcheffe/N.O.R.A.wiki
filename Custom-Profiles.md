@@ -187,6 +187,6 @@ The fastest way to write a new profile is to copy a similar one from `/data/temp
 
 ## See also
 
-- [App Examples](app-examples) — source-side webhook configuration for Sonarr, Tautulli, n8n, DIUN, and others
-- [Adding Apps](adding-apps) — attaching apps to profiles in the UI
-- [Jobs](jobs) — Reload App Templates and Reload Digest Registry
+- [App Examples](App-Examples) — source-side webhook configuration for Sonarr, Tautulli, n8n, DIUN, and others
+- [Adding Apps](Adding-Apps) — attaching apps to profiles in the UI
+- [Jobs](Jobs) — Reload App Templates and Reload Digest Registry

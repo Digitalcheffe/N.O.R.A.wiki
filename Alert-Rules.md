@@ -55,7 +55,7 @@ Plain equality is the common case. For operators beyond `==`, check the rule edi
 
 ## Web Push and rules
 
-NORA's alert-rule evaluator also drives web push: when a rule with email action fires, any push subscriber on file is notified via the Web Push protocol as part of the same dispatch. Push itself is enabled per browser in **Settings → Notifications → Web Push** — see [Notifications](notifications).
+NORA's alert-rule evaluator also drives web push: when a rule with email action fires, any push subscriber on file is notified via the Web Push protocol as part of the same dispatch. Push itself is enabled per browser in **Settings → Notifications → Web Push** — see [Notifications](Notifications).
 
 ---
 
@@ -85,5 +85,5 @@ From **Settings → Notify Rules** you can:
 
 ## See also
 
-- [Notifications](notifications) — SMTP, Web Push, and Digest setup
-- [Events](events) — test your rules against existing events
+- [Notifications](Notifications) — SMTP, Web Push, and Digest setup
+- [Events](Events) — test your rules against existing events

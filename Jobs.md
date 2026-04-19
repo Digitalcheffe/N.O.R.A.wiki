@@ -79,6 +79,6 @@ Use **Send Digest Now** on **Settings → Notifications → Digest email** rathe
 
 ## See also
 
-- [Custom App Profiles](custom-profiles) — when to run Reload App Templates
-- [Infrastructure Components](infrastructure) — per-component Discover Now
-- [Notifications](notifications) — Digest scheduling and Send Digest Now
+- [Custom App Profiles](Custom-Profiles) — when to run Reload App Templates
+- [Infrastructure Components](Infrastructure) — per-component Discover Now
+- [Notifications](Notifications) — Digest scheduling and Send Digest Now

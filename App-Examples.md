@@ -4,7 +4,7 @@ Per-app **source-side** configuration — how to set up each app *itself* so the
 
 The authoritative copies of these files live in the N.O.R.A repo at [`docs/examples/`](https://github.com/Digitalcheffe/N.O.R.A/tree/main/docs/examples). If you clone or pull the repo, they're under `docs/examples/` locally. This page summarizes each and links to the source.
 
-For profile-side details (field mappings, display templates, severity rules) see [Custom App Profiles](custom-profiles). For the ingest endpoint contract see [Webhooks](webhooks).
+For profile-side details (field mappings, display templates, severity rules) see [Custom App Profiles](Custom-Profiles). For the ingest endpoint contract see [Webhooks](Webhooks).
 
 > Every example targets the same ingest URL shape: `POST http(s)://your-nora/ingest/{token}`. Get the token from the app's Settings slide-panel in NORA.
 
@@ -130,7 +130,7 @@ The script maps NZBGet `TOTALSTATUS` values to actions (`download.success` / `do
 
 ## Using these as a starting point
 
-- **Same app, different payload fields** — customize the JSON body and then adjust the profile's `field_mappings` to match. See [Custom App Profiles](custom-profiles).
+- **Same app, different payload fields** — customize the JSON body and then adjust the profile's `field_mappings` to match. See [Custom App Profiles](Custom-Profiles).
 - **Different app, similar shape** — steal the pattern (e.g. Duplicati's `--send-http-message`, HA's `rest_command`, WUD's env-var triggers) and write a new profile.
 - **Testing** — every example includes either a test/connection button or a manual way to fire a sample event. Watch the **Events** page while you test.
 
@@ -138,6 +138,6 @@ The script maps NZBGet `TOTALSTATUS` values to actions (`download.success` / `do
 
 ## See also
 
-- [Adding Apps](adding-apps) — attaching the NORA side (token, profile selection)
-- [Custom App Profiles](custom-profiles) — YAML mapping for the NORA side
-- [Webhooks](webhooks) — ingest URL format, token regeneration, payload rules
+- [Adding Apps](Adding-Apps) — attaching the NORA side (token, profile selection)
+- [Custom App Profiles](Custom-Profiles) — YAML mapping for the NORA side
+- [Webhooks](Webhooks) — ingest URL format, token regeneration, payload rules

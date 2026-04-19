@@ -84,5 +84,5 @@ NORA_DB_PATH=/path/to/nora.db ./nora-cli password reset \
 
 ## See also
 
-- [User Management](user-management) — roles, MFA, password policy, and bootstrap admin
-- [Jobs](jobs) — in-app background tasks (not recovery operations)
+- [User Management](User-Management) — roles, MFA, password policy, and bootstrap admin
+- [Jobs](Jobs) — in-app background tasks (not recovery operations)

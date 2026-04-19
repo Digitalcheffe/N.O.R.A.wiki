@@ -97,7 +97,7 @@ Three paths, in order of preference:
 
 1. **User self-service** — users change their own password from their **Profile** page.
 2. **Admin reset via UI** — admins reset any user's password at **Settings → Users → [User] → Reset Password**. The new password must meet the current password policy.
-3. **CLI reset (lockout recovery)** — if no admin can sign in (forgotten password, MFA lost, only-admin account), use the `nora-cli password reset` utility that ships in the container. See [CLI Admin Tools](cli-admin) for the full command and flags.
+3. **CLI reset (lockout recovery)** — if no admin can sign in (forgotten password, MFA lost, only-admin account), use the `nora-cli password reset` utility that ships in the container. See [CLI Admin Tools](CLI-Admin) for the full command and flags.
 
 The CLI is the only path that works without a functioning UI session. It bypasses the password policy by design — it's a recovery tool.
 
@@ -108,6 +108,6 @@ The CLI is the only path that works without a functioning UI session. It bypasse
 If a user loses their authenticator app:
 
 - **Another admin available** → disable MFA for that user at **Settings → Users → [User] → Two-Factor Authentication**, then have them re-enroll.
-- **Only-admin lockout (no second admin, global MFA on)** → reset the admin's password via [CLI Admin Tools](cli-admin), sign in using the grace login that global MFA enforcement grants, and clear TOTP from the **Profile** page.
+- **Only-admin lockout (no second admin, global MFA on)** → reset the admin's password via [CLI Admin Tools](CLI-Admin), sign in using the grace login that global MFA enforcement grants, and clear TOTP from the **Profile** page.
 
 The CLI does not touch TOTP secrets directly — it only resets passwords.

@@ -70,14 +70,14 @@ Then open the Events page — the event should appear immediately under the app'
 
 ## App-specific setup
 
-For step-by-step configuration of the **source side** (Sonarr, Tautulli, n8n, DIUN, WUD, NZBGet, etc.) see [App Examples](app-examples). Each entry links to the reference doc in the N.O.R.A repo and summarizes the setup pattern.
+For step-by-step configuration of the **source side** (Sonarr, Tautulli, n8n, DIUN, WUD, NZBGet, etc.) see [App Examples](App-Examples). Each entry links to the reference doc in the N.O.R.A repo and summarizes the setup pattern.
 
-For the **NORA side** (profile authoring, JSONPath mappings, severity, display templates) see [Custom App Profiles](custom-profiles).
+For the **NORA side** (profile authoring, JSONPath mappings, severity, display templates) see [Custom App Profiles](Custom-Profiles).
 
 ---
 
 ## See also
 
-- [Adding Apps](adding-apps) — attaching the token to a profile
-- [App Examples](app-examples) — per-app source-side configuration
-- [Custom App Profiles](custom-profiles) — profile YAML structure
+- [Adding Apps](Adding-Apps) — attaching the token to a profile
+- [App Examples](App-Examples) — per-app source-side configuration
+- [Custom App Profiles](Custom-Profiles) — profile YAML structure

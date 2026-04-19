@@ -109,12 +109,12 @@ The token is in the webhook URL shown in the Settings slide-panel. No additional
 Two options:
 
 - Attach it to the **Generic Webhook** profile — you get events in the feed but no mapping, severity, or cards.
-- Author a custom profile. See [Custom App Profiles](custom-profiles).
+- Author a custom profile. See [Custom App Profiles](Custom-Profiles).
 
 ---
 
 ## See also
 
-- [Webhooks](webhooks) — payload format, token regeneration, ingest details
-- [Custom App Profiles](custom-profiles) — authoring YAML profiles
-- [Monitor Checks](monitor-checks) — attaching checks to apps
+- [Webhooks](Webhooks) — payload format, token regeneration, ingest details
+- [Custom App Profiles](Custom-Profiles) — authoring YAML profiles
+- [Monitor Checks](Monitor-Checks) — attaching checks to apps

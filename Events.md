@@ -57,12 +57,12 @@ Clicking a Dashboard severity tile or Monitor Check tile lands here with filters
 - Every monitor-check status transition (UP → DOWN, DOWN → UP, etc.).
 - Infrastructure condition changes picked up by the Snapshot Scan job (e.g., a Proxmox VM stopped unexpectedly).
 
-Events are retained by severity (critical/error longest, debug shortest). The Event Retention Purge job enforces retention daily — see [Jobs](jobs).
+Events are retained by severity (critical/error longest, debug shortest). The Event Retention Purge job enforces retention daily — see [Jobs](Jobs).
 
 ---
 
 ## See also
 
-- [Dashboard](dashboard) — severity + monitor-check tiles jump here pre-filtered
-- [Alert Rules](alert-rules) — rules evaluate against every event
-- [Jobs](jobs) — Event Retention Purge
+- [Dashboard](Dashboard) — severity + monitor-check tiles jump here pre-filtered
+- [Alert Rules](Alert-Rules) — rules evaluate against every event
+- [Jobs](Jobs) — Event Retention Purge

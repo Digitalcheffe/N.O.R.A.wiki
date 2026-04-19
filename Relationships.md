@@ -65,6 +65,6 @@ All links are optional. Unlinked apps, checks, and components still work — the
 
 ## See also
 
-- [Infrastructure Components](infrastructure) — component types and the Container Detail page
-- [Adding Apps](adding-apps) — App Detail's infrastructure chain column
-- [Monitor Checks](monitor-checks) — Traefik-managed auto-created checks
+- [Infrastructure Components](Infrastructure) — component types and the Container Detail page
+- [Adding Apps](Adding-Apps) — App Detail's infrastructure chain column
+- [Monitor Checks](Monitor-Checks) — Traefik-managed auto-created checks

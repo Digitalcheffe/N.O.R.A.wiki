@@ -8,29 +8,29 @@
 ## Contents
 
 **Getting started**
-- [Adding Your First App](adding-apps)
-- [Custom App Profiles](custom-profiles)
-- [App Examples](app-examples)
-- [Dashboard](dashboard)
+- [Adding Your First App](Adding-Apps)
+- [Custom App Profiles](Custom-Profiles)
+- [App Examples](App-Examples)
+- [Dashboard](Dashboard)
 
 **Monitoring**
-- [Monitor Checks](monitor-checks)
-- [SSL Certificate Monitoring](ssl-checks)
-- [Webhooks](webhooks)
-- [Events](events)
+- [Monitor Checks](Monitor-Checks)
+- [SSL Certificate Monitoring](SSL-Checks)
+- [Webhooks](Webhooks)
+- [Events](Events)
 
 **Infrastructure**
-- [Infrastructure Components](infrastructure)
-- [Relationships](relationships)
+- [Infrastructure Components](Infrastructure)
+- [Relationships](Relationships)
 
 **Notifications & Alerts**
-- [Alert Rules](alert-rules)
-- [Notifications](notifications)
+- [Alert Rules](Alert-Rules)
+- [Notifications](Notifications)
 
 **Administration**
-- [User Management](user-management)
-- [CLI Admin Tools](cli-admin)
-- [Jobs](jobs)
+- [User Management](User-Management)
+- [CLI Admin Tools](CLI-Admin)
+- [Jobs](Jobs)
 
 ---
 

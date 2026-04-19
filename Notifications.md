@@ -6,7 +6,7 @@ NORA has three notification surfaces, all configured under **Settings → Notifi
 2. **Digest email** — scheduled HTML summary.
 3. **Web Push** — browser-native push to desktop and mobile.
 
-Alert rules decide *what* fires where. See [Alert Rules](alert-rules) for the routing layer.
+Alert rules decide *what* fires where. See [Alert Rules](Alert-Rules) for the routing layer.
 
 ---
 
@@ -55,7 +55,7 @@ Click **Send Digest Now** to send the current period's digest immediately for te
 - Infrastructure resource trends
 - SSL certificate days-remaining
 
-Which events land in the digest is controlled by [Alert Rules](alert-rules) — any rule with digest inclusion contributes its matched events. Digest inclusion is *additive* across all matching rules (not first-match-wins like notifications).
+Which events land in the digest is controlled by [Alert Rules](Alert-Rules) — any rule with digest inclusion contributes its matched events. Digest inclusion is *additive* across all matching rules (not first-match-wins like notifications).
 
 ---
 
@@ -79,7 +79,7 @@ Generated automatically on first run and persisted under `/data` (or accepted vi
 
 ### When push fires
 
-Web Push is driven by [Alert Rules](alert-rules). When a rule matches, every push subscriber receives the notification as part of the same dispatch.
+Web Push is driven by [Alert Rules](Alert-Rules). When a rule matches, every push subscriber receives the notification as part of the same dispatch.
 
 ### Troubleshooting
 
@@ -103,5 +103,5 @@ These are optional — everything is configurable from **Settings → Notificati
 
 ## See also
 
-- [Alert Rules](alert-rules) — routing events to these channels
-- [Jobs](jobs) — the Digest job that sends scheduled emails
+- [Alert Rules](Alert-Rules) — routing events to these channels
+- [Jobs](Jobs) — the Digest job that sends scheduled emails

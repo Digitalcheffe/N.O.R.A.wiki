@@ -14,7 +14,7 @@ If Traefik is your reverse proxy, register it as an infrastructure component (**
 - Reads the TLS certificate for each route directly from Traefik's cert store (ACME memory)
 - **Auto-creates a URL check and an SSL check** for every discovered route
 
-These auto-created checks live on the Monitor Checks page like any other, except the UI blocks Delete — they come and go with Traefik's own discovery. See [Monitor Checks → Traefik-managed checks](monitor-checks) for details.
+These auto-created checks live on the Monitor Checks page like any other, except the UI blocks Delete — they come and go with Traefik's own discovery. See [Monitor Checks → Traefik-managed checks](Monitor-Checks) for details.
 
 Why this is the preferred path for same-host services: no network connection to the service is required. NORA reads cert metadata from Traefik's API, not from the TLS handshake.
 
@@ -87,5 +87,5 @@ Services that break completely the moment their cert expires:
 
 ## See also
 
-- [Monitor Checks](monitor-checks) — SSL is one of four check types
-- [Infrastructure Components](infrastructure) — Traefik setup
+- [Monitor Checks](Monitor-Checks) — SSL is one of four check types
+- [Infrastructure Components](Infrastructure) — Traefik setup
